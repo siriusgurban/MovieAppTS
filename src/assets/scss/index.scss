@@ -1,0 +1,12 @@
+// Global styles
+@use "./base";
+
+//components
+@use "./components/header";
+@use "./components/footer";
+@use "./components/card";
+
+// Pages
+@use "./pages/home";
+@use "./pages/movie";
+@use "./pages/movie-details";
