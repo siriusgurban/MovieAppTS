@@ -1,37 +1,61 @@
-.carCard {
-    flex: 23.44444% 0 0;
-    .cardImg {
-      width: 100%;
-      img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-    }
-    .carInfo {
-      padding: 10px 0;
-      .carType {
-        font-size: 14px;
-        color: #7a8395;
-        margin-bottom: 5px;
-      }
-      .carTitle {
-        font-weight: 700;
-        font-size: 20px;
-        font-family: "Cabin";
-        margin-bottom: 20px;
-        cursor: pointer;
-        &:hover {
-          text-decoration: underline;
-          color: #ce8339;
+.movieDetails {
+  .container {
+    .row {
+      justify-content: space-between;
+      // height: 93vh;
+      .leftSide {
+        margin-top: 80px;
+        padding: 40px auto;
+        width: 40%;
+        height: 80%;
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
         }
       }
-      .carPrice {
-        font-size: 24px;
-        color: #ce8339;
-        font-weight: 700;
-        font-family: "Montserrat", sans-serif;
-        font-style: italic;
+      .rightSide {
+        width: 50%;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: 20px;
+        padding: 200px 0;
+        .carTitle {
+          font-size: 50px;
+          font-weight: 900;
+          text-decoration: underline;
+          text-decoration-color: orange;
+        }
+        .carDetails {
+          font-size: 18px;
+        }
+        .carPrice {
+          font-size: 30px;
+          font-weight: 700;
+          color: #ce8339;
+          font-style: italic;
+        }
+        .addBtn {
+          border: 0;
+          outline: 0;
+          background: transparent;
+          font-size: 20px;
+          text-align: center;
+          border: 2px solid #ce8339;
+          border-radius: 5px;
+          padding: 8px 4px;
+          cursor: pointer;
+          font-weight: 600;
+          &:hover {
+            background-color: #ce8339;
+            color: #202424;
+          }
+          &:active {
+            transform: scale(0.9);
+          }
+        }
       }
     }
   }
+}

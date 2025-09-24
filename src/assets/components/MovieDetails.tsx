@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import type { IMovie } from "../../Modules/Home/Models/MovieModel";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { MovieService } from "../../Modules/Home/Services/MovieService";
+import Loader from "./Loader";
 
 const MovieDetails = () => {
   const { id } = useParams<string>();
@@ -13,6 +14,7 @@ const MovieDetails = () => {
       if (id) {
         const res = await MovieService.MovieDetails(id);
         setMovie(res);
+        console.log(res, "res");
       }
     } catch (error) {
       console.log("error", error);
@@ -24,20 +26,33 @@ const MovieDetails = () => {
   useEffect(() => {
     getData();
   }, [id]);
+
+  if (loading) {
+    return <Loader />;
+  }
+
   return (
-    <div className="carCard">
-      <div className="cardImg">
-        <img
-          src={`${import.meta.env.VITE_IMAGE_URL}/${movie.poster_path}`}
-          alt={movie.original_title}
-        />
+    <section className="movieDetails">
+      <div className="container">
+        <div className="row">
+          <div className="leftSide">
+            <img
+              src={`${import.meta.env.VITE_IMAGE_URL}/${movie.poster_path}`}
+              alt={movie.original_title}
+            />
+          </div>
+          <div className="rightSide">
+            <h2 className="carTitle">{movie?.original_title}</h2>
+            <p className="carDetails">{movie?.overview}</p>
+            <p className="carDetails">Release date: {movie?.release_date}</p>
+            <p className="carPrice">IMDB score: {movie?.vote_average}</p>
+            <Link className="addBtn" to={movie?.homepage} target="_blank">
+              Buy a movie
+            </Link>
+          </div>
+        </div>
       </div>
-      <div className="carInfo">
-        <p className="carType">{movie.genre_ids}</p>
-        <h4 className="carTitle">{movie.title}</h4>
-        <p className="carPrice">${movie.vote_average}</p>
-      </div>
-    </div>
+    </section>
   );
 };
 
